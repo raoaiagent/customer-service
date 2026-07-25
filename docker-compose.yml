@@ -5,6 +5,8 @@ services:
     image: postgres:15-alpine
     container_name: customer-service-db
     restart: always
+    networks:
+      - customer-network
     environment:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mypassword
@@ -20,11 +22,13 @@ services:
       retries: 5
 
   app:
-    build: .
+    image: papasanirao/customer-service-api
     container_name: customer-service-api
     restart: on-failure
     ports:
       - "8080:8080"
+    networks:
+      - customer-network
     environment:
       DB_USER: myuser
       DB_PASSWORD: mypassword
@@ -37,3 +41,7 @@ services:
 
 volumes:
   pgdata:
+
+networks:
+  customer-network:
+    external: true
