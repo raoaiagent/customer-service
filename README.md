@@ -1,2 +1,2 @@
 # customer-service
-perfrom customer operations
+perform customer operations
